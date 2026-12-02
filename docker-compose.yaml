@@ -1,0 +1,11 @@
+services:
+  noon-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # noon answers home internet connections in the UAE, Saudi Arabia and Egypt.
+      # Anywhere else, set a residential proxy in the UAE:
+      # - NOON_PROXY=http://user:pass@host:port
